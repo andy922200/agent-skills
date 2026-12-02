@@ -1,7 +1,7 @@
 ---
 name: agents-md-authoring
 description: >-
-  撰寫、精簡、拆分 AGENTS.md，或決定一段專案知識該放在哪個檔案時使用，核心是每個事實只留一個正本、避免重複內容。常見觸發句式：「AGENTS.md 怎麼寫」「AGENTS.md 太長」「拆分 AGENTS.md」「分段載入」「這段要放哪」「README 跟 AGENTS 重複」「把重複的內容整合成單一來源」「新增一份 guide」。SKIP：只稽核既有文件的事實是否過時（用 agent-docs-audit）、撰寫面向人的 README 介紹、commit 訊息。規範：先指派正本再動手；能從程式讀到的不抄；核心檔只放每個 session 都需要的內容；細節依動手情境拆進 guides，並由索引表指路。
+  動手撰寫、精簡、拆分 AGENTS.md 與 guides，或決定一段專案知識該放在哪個檔案時使用，核心是每個事實只留一個正本、合併重複內容。重點是「怎麼寫、怎麼放」，會實際改文件。常見觸發句式：「AGENTS.md 怎麼寫」「AGENTS.md 太長」「拆分 AGENTS.md」「分段載入」「這段要放哪」「README 跟 AGENTS 重複，幫我合併」「把重複的內容整合成單一來源」「新增一份 guide」。SKIP：只查核文件事實是否過時、路徑與指令是否還有效、要不要加 init.sh／progress（用 agent-docs-audit）、撰寫面向人的 README 介紹、commit 訊息。規範：先指派正本再動手；能從程式讀到的不抄；核心檔只放每個 session 都需要的內容；細節依動手情境拆進 guides，並由索引表指路。
 ---
 
 # agents-md-authoring
@@ -10,7 +10,8 @@ description: >-
 
 - 新建、精簡或拆分 `AGENTS.md`。
 - 決定一段知識該放核心檔、某份 guide、README，還是不寫。
-- 新增一份 guide，或發現同一件事在多處各寫了一次。
+- 新增一份 guide，或發現同一件事在多處各寫了一次，要動手合併。
+- 分界：本 skill 負責動手寫與改。只想查文件內容跟程式對不對、有沒有過時，或判斷要不要加 `init.sh`、progress，屬於 `agent-docs-audit`。
 
 ## 單一正本，避免重複
 
@@ -91,5 +92,5 @@ description: >-
 
 ## 與其他 skill 的關係
 
-- 稽核現有文件的事實是否與程式一致，以及要不要加 `init.sh`、progress 等額外檔案：`agent-docs-audit`。
+- 稽核現有文件的事實是否與程式一致，以及要不要加 `init.sh`、progress 等額外檔案：`agent-docs-audit`。稽核發現的重複與寫法問題，由本 skill 動手處理。
 - commit 訊息與提交：`git-commit-msg`。互相依賴的引用改動，與被引用的檔案放同一個 commit。

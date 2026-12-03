@@ -41,7 +41,10 @@ link_agents_skill() {
     return 1
   fi
 
-  ln -s "$source" "$target"
+  if ! ln -s "$source" "$target"; then
+    echo "Error: Could not link .agents/skills/$skill." >&2
+    return 2
+  fi
 
   echo "Linked: .agents/skills/$skill -> $source"
 }
@@ -82,7 +85,10 @@ link_claude_skill() {
     return 1
   fi
 
-  ln -s "$source" "$target"
+  if ! ln -s "$source" "$target"; then
+    echo "Error: Could not link .claude/skills/$skill." >&2
+    return 2
+  fi
 
   echo "Linked: .claude/skills/$skill -> $source"
 }

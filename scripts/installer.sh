@@ -2,6 +2,7 @@
 #
 # Prepare the target project and install one skill.
 #
+# Sets:  install_failed, when a link or copy operation fails
 # Uses:  PROJECT_DIR, SCRIPT_DIR, AGENTS_SKILLS_SOURCE_DIR,
 #        AGENTS_SKILLS_DIR, CLAUDE_SKILLS_DIR, install_type
 # Calls: link_agents_skill, link_claude_skill (link.sh),
@@ -37,8 +38,8 @@ prepare_directories() {
 # ------------------------------------------------------------
 # Install one shared skill.
 # ------------------------------------------------------------
-# install_type is set by install.sh.
-# shellcheck disable=SC2154
+# install_type is set, and install_failed is read, by install.sh.
+# shellcheck disable=SC2154,SC2034
 install_skill() {
   local skill="$1"
   local source="${SCRIPT_DIR}/${skill}"
@@ -48,23 +49,40 @@ install_skill() {
     return 1
   fi
 
+  # The link and copy functions return:
+  #   0  installed or already in place
+  #   1  skipped, existing content preserved
+  #   2  failed
+  local status=0
+
   if [[ "$install_type" == "copy" ]]; then
     # Keep one canonical copy. Claude must continue to resolve the same
     # files through .agents/skills so edits cannot diverge between tools.
-    copy_skill "$skill" "$AGENTS_SKILLS_DIR" "${AGENTS_SKILLS_SOURCE_DIR}/${skill}" ".agents/skills" || true
-    link_claude_skill "$skill" || true
-    return 0
+    copy_skill "$skill" "$AGENTS_SKILLS_DIR" "${AGENTS_SKILLS_SOURCE_DIR}/${skill}" ".agents/skills" || status=$?
+  else
+    # Install into .agents first.
+    #
+    # If .agents already contains a project-specific skill with
+    # the same name, do not create a Claude link pointing to it
+    # while pretending it is the shared skill.
+    link_agents_skill "$skill" || status=$?
+
+    if [[ $status -eq 1 ]]; then
+      echo "Skipped Claude link for: $skill"
+      return 0
+    fi
   fi
 
-  # Install into .agents first.
-  #
-  # If .agents already contains a project-specific skill with
-  # the same name, do not create a Claude link pointing to it
-  # while pretending it is the shared skill.
-  if ! link_agents_skill "$skill"; then
+  # A failed .agents install must not leave a Claude link behind.
+  if [[ $status -eq 2 ]]; then
+    install_failed=true
     echo "Skipped Claude link for: $skill"
     return 0
   fi
 
-  link_claude_skill "$skill" || true
+  link_claude_skill "$skill" || status=$?
+
+  if [[ $status -eq 2 ]]; then
+    install_failed=true
+  fi
 }

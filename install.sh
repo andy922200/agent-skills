@@ -118,6 +118,7 @@ source "${SCRIPT_DIR}/scripts/installer.sh"
 mode=""
 selected=""
 install_type="link"
+install_failed=false
 
 set_mode() {
   local requested_mode="$1"
@@ -245,5 +246,10 @@ case "$mode" in
     done
     ;;
 esac
+
+if [[ "$install_failed" == true ]]; then
+  echo "Failed: some skills could not be installed. See the errors above." >&2
+  exit 1
+fi
 
 echo "Done."

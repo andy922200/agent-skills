@@ -47,7 +47,7 @@ copy_skill() {
   # installer symlink intact if the copy itself fails.
   if ! staging_dir="$(mktemp -d "${target_dir}/.${skill}.copy.XXXXXX")"; then
     echo "Error: Could not create a temporary directory for $label/$skill." >&2
-    return 1
+    return 2
   fi
 
   # -L makes the installed skill a complete copy even if a future skill
@@ -55,7 +55,7 @@ copy_skill() {
   if ! cp -RL "$source" "${staging_dir}/${skill}"; then
     echo "Error: Could not copy $label/$skill." >&2
     rm -rf "$staging_dir"
-    return 1
+    return 2
   fi
 
   if [[ "$replace_installer_link" == true ]]; then
@@ -70,7 +70,7 @@ copy_skill() {
     if ! rm "$target"; then
       echo "Error: Could not replace the installer symlink at $label/$skill." >&2
       rm -rf "$staging_dir"
-      return 1
+      return 2
     fi
   elif [[ -e "$target" || -L "$target" ]]; then
     echo "Conflict: $label/$skill was created while preparing the copy."
@@ -81,7 +81,7 @@ copy_skill() {
   if ! mv "${staging_dir}/${skill}" "$target"; then
     echo "Error: Could not install the copied skill at $label/$skill." >&2
     rm -rf "$staging_dir"
-    return 1
+    return 2
   fi
 
   rmdir "$staging_dir" || true

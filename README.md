@@ -67,6 +67,9 @@ personal/
 ```
 
 ```bash
+# 不帶參數：開啟互動選單挑選要連結的 skill
+../agent-skills/install.sh
+
 # 連結全部共用 skill
 ../agent-skills/install.sh --all
 
@@ -82,6 +85,8 @@ personal/
 # 列出目前可用的共用 skill
 ../agent-skills/install.sh --list
 ```
+
+互動選單中，`●` 代表目前專案已安裝、`○` 代表未安裝。以 `↑`／`↓`（或 `k`／`j`）移動、空白鍵勾選、`a` 全選／全不選、`Enter` 安裝勾選項目、`q` 離開；取消勾選不會移除已安裝的 skill。選單只在終端機中開啟，非互動環境（pipe、CI）不帶參數時仍會顯示使用說明。
 
 若目標路徑已存在同名的專案自有 skill（非 symlink），該 skill 會被保留、不會被覆蓋。
 

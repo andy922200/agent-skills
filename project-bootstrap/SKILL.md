@@ -75,6 +75,7 @@ description: >-
 - **前置依賴**：各技術線檔依賴對應的規範 skill，需要一併安裝，`install.sh --skills` 不會自動帶上；找不到時停止並告知使用者，不憑記憶補規範。
   - Vue 3 前端：`vue-typescript-frontend`（它又依賴 `typescript-standards`）。
   - Node.js + TypeScript 後端：`typescript-standards`。
+- 修 bug、build 失敗、容器起不來、CI 紅燈：`reproduce-then-fix`。起手與導入時把它寫進目標專案的 `AGENTS.md`，一併安裝，`install.sh --skills` 不會自動帶上。
 - Vue 3 前端的實作規範：`vue-typescript-frontend`。本 skill 只處理起手接點。
 - TypeScript 型別與命名規範：`typescript-standards`。
 - 寫、精簡、拆分 `AGENTS.md`：`agents-md-authoring`。

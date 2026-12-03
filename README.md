@@ -96,6 +96,12 @@ personal/
 
 使用 `--copy` 時，只會將共用 skill 複製成 `.agents/skills/<skill>` 的實體資料夾；`.claude/skills/<skill>` 仍會連結至 `.agents/skills/<skill>`，因此兩個工具讀取的 `SKILL.md` 維持同一份。若該 skill 原先是由本腳本建立的 symlink，執行 `--copy` 會將 `.agents` 的連結轉換成實體副本；其他既有的 symlink 或資料夾仍會保留，以避免覆蓋專案內容。
 
+使用 git worktree 時，worktree 的上層通常沒有本 repo，已提交的相對連結會失效。請在 worktree 的上層資料夾建一個連結（每個存放 worktree 的資料夾做一次）：
+
+```bash
+ln -s /path/to/agent-skills /path/to/worktrees/agent-skills
+```
+
 ### 方式二：手動複製／連結
 
 也不綁定特定工具，可以用通用的手動複製／連結方式：

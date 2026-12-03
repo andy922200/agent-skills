@@ -60,10 +60,10 @@ PROJECT_DIR="$(pwd -P)"
 
 # When the shared-skills repository and target project are siblings, use a
 # relative link. It remains valid if their shared parent directory is moved.
-SCRIPT_PARENT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd -P)"
 PROJECT_PARENT_DIR="$(cd "${PROJECT_DIR}/.." && pwd -P)"
+SIBLING_DIR="${PROJECT_PARENT_DIR}/$(basename "$SCRIPT_DIR")"
 
-if [[ "$SCRIPT_PARENT_DIR" == "$PROJECT_PARENT_DIR" ]]; then
+if [[ -d "$SIBLING_DIR" && "$(cd "$SIBLING_DIR" && pwd -P)" == "$SCRIPT_DIR" ]]; then
   AGENTS_SKILLS_SOURCE_DIR="../../../$(basename "$SCRIPT_DIR")"
 else
   AGENTS_SKILLS_SOURCE_DIR="$SCRIPT_DIR"

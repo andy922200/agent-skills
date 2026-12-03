@@ -35,6 +35,7 @@ description: 這份 skill 在做什麼、什麼情況下該被觸發、什麼情
 | [`reproduce-then-fix`](./reproduce-then-fix) | 前後端、Docker、CI 通用的修 bug 流程：先用會失敗、能重跑的檢查重現問題，再修、跑全部檢查、實際確認與回報；沒重現到就停下來 | 中文 |
 | [`shadcn-vue`](./shadcn-vue) | 管理 shadcn-vue 元件與專案：新增、搜尋、除錯、樣式調整、透過 CLI 安裝／更新元件 | 英文 |
 | [`structured-record-maintenance`](./structured-record-maintenance) | 從可信來源維護產品型錄及其他結構化記錄，遵循專案資料契約並保留 evidence | 中文 |
+| [`style-parity-check`](./style-parity-check) | 前端不改變畫面的樣式整理（不限框架）：改前取基準並驗證比對方法，改後比對 computed style 與截圖；有差異就停下來 | 中文 |
 | [`typescript-standards`](./typescript-standards) | 跨框架的 TypeScript 撰寫標準：型別安全、函式介面、命名慣例 | 中文 |
 | [`vue-typescript-frontend`](./vue-typescript-frontend) | Vue 3 + TypeScript 前端開發完整標準：專案建置、元件、路由、Pinia、i18n、RWD 等（依賴 `typescript-standards`） | 中文 |
 

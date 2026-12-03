@@ -58,6 +58,8 @@ project/
         └── claude-project-specific-skill/
 ```
 
+`install.sh` 是唯一的入口，實作依職責放在 `scripts/`（技能清單、互動選單、連結、複製、安裝流程），兩者需放在一起，不能只單獨複製 `install.sh`。
+
 建議讓本 repo 與目標專案位於同一層資料夾，再從目標專案根目錄執行。此時腳本會建立可隨共同父資料夾搬移的相對連結：
 
 ```text

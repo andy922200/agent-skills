@@ -6,6 +6,7 @@ set -euo pipefail
 # ============================================================
 #
 # Run this script from the target project's root directory.
+# Windows is not supported.
 #
 # Usage:
 #   ../agent-skills/install.sh          (interactive menu)
@@ -43,6 +44,16 @@ set -euo pipefail
 #
 # This file is the entry point; the functions live in scripts/.
 # ============================================================
+
+# Windows is not supported: under Git Bash, for example, `ln -s` copies
+# files instead of linking them. Stop before anything is touched.
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    echo "Error: Windows is not supported." >&2
+    echo "Copy the skill folders into your project by hand. See README.md." >&2
+    exit 1
+    ;;
+esac
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 PROJECT_DIR="$(pwd -P)"

@@ -60,6 +60,8 @@ project/
 
 `install.sh` 是唯一的入口，實作依職責放在 `scripts/`（技能清單、互動選單、連結、複製、安裝流程），兩者需放在一起，不能只單獨複製 `install.sh`。
 
+> **不支援 Windows**（包含 PowerShell、cmd 與 Git Bash）。Git Bash 的 `ln -s` 預設會複製檔案而非建立連結，因此腳本在 Git Bash、MSYS2、Cygwin 上會直接報錯結束，不做任何變更；Windows 請改用下方的「方式二」手動複製。
+
 建議讓本 repo 與目標專案位於同一層資料夾，再從目標專案根目錄執行。此時腳本會建立可隨共同父資料夾搬移的相對連結：
 
 ```text

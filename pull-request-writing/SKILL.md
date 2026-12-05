@@ -1,7 +1,7 @@
 ---
 name: pull-request-writing
 description: >-
-  撰寫、修正、建議 Pull Request 標題與描述（body）時使用，包含使用者要您「開 PR、內容自己想」的情境。常見觸發句式：「開 PR」、「建 PR」、「寫 PR 描述」、「PR description」、「幫我寫 pull request」、「PR 標題怎麼寫」、「改 PR 描述」、「整理這個分支的 PR」。SKIP：純查看或討論既有 PR（review、留言、合併、關閉）、只寫 commit message（改用 git-commit-msg）、依單一 commit 寫 release notes（改用 release-notes-from-commit）、changelog 或 tag 範圍整理。規範：標題沿用 Conventional Commits（type(scope): 描述，正體中文，≤ 50 字）；描述含摘要與變更目的、主要變更、測試與驗證、風險檢查、Reviewer 重點；專案有 PR template 時優先採用；只產生草稿，使用者確認前不 push、不建立 PR。
+  撰寫、修正、建議 Pull Request 標題與描述（body）時使用，包含使用者要您「開 PR、內容自己想」的情境。常見觸發句式：「開 PR」、「建 PR」、「寫 PR 描述」、「PR description」、「幫我寫 pull request」、「PR 標題怎麼寫」、「改 PR 描述」、「整理這個分支的 PR」。SKIP：純查看或討論既有 PR（review、留言、合併、關閉）、只寫 commit message（改用 git-commit-msg）、寫單一 commit、commit 範圍或首次發版的 release notes（改用 release-notes-from-commit）、changelog 整理。規範：標題沿用 Conventional Commits（type(scope): 描述，正體中文，≤ 50 字）；描述含摘要與變更目的、主要變更、測試與驗證、風險檢查、Reviewer 重點；專案有 PR template 時優先採用；只產生草稿，使用者確認前不 push、不建立 PR。
 ---
 
 # pull-request-writing

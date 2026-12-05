@@ -31,7 +31,7 @@ description: 這份 skill 在做什麼、什麼情況下該被觸發、什麼情
 | [`ios-safari-fixed-overlay`](./ios-safari-fixed-overlay) | iOS Safari 上 `position: fixed` 全螢幕遮罩／彈窗底部出現縫隙的除錯指南（WebKit 層級問題，與框架無關） | 中文 |
 | [`project-bootstrap`](./project-bootstrap) | 新專案的起手調度，以及把前端、後端、Docker 部署、CI 逐步導入既有專案：新專案先釐清必問決策，再依序處理文件、前端、後端（先問技術線）、Docker 部署與 CI；既有專案先唯讀盤點、評估可行性，使用者選定後才逐項導入；搭配附屬主題文件（`frontend/`、`backend/`、`docker/`、`ci/`、`start-flow/`）（選定 Vue 3 時依賴 `vue-typescript-frontend`、`typescript-standards`） | 中文 |
 | [`pull-request-writing`](./pull-request-writing) | 撰寫 Pull Request 標題與描述：沿用 Conventional Commits 標題、固定章節（摘要、主要變更、測試與驗證、風險檢查、Reviewer 重點），專案有 PR template 時優先採用，預設只產生草稿 | 中文 |
-| [`release-notes-from-commit`](./release-notes-from-commit) | 根據單一指定的 git commit 產生適合發佈於 GitHub Release 的 release notes | 中文 |
+| [`release-notes-from-commit`](./release-notes-from-commit) | 根據單一 commit、commit 範圍或首次發版產生適合發佈於 GitHub Release 的 release notes | 中文 |
 | [`reproduce-then-fix`](./reproduce-then-fix) | 前後端、Docker、CI 通用的修 bug 流程：先用會失敗、能重跑的檢查重現問題，再修、跑全部檢查、實際確認與回報；沒重現到就停下來 | 中文 |
 | [`shadcn-vue`](./shadcn-vue) | 管理 shadcn-vue 元件與專案：新增、搜尋、除錯、樣式調整、透過 CLI 安裝／更新元件 | 英文 |
 | [`structured-record-maintenance`](./structured-record-maintenance) | 從可信來源維護產品型錄及其他結構化記錄，遵循專案資料契約並保留 evidence | 中文 |

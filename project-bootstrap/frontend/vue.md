@@ -28,6 +28,7 @@
 
 | 項目 | 做法 |
 |---|---|
+| 專案 `AGENTS.md` | 後續開發未必會觸發 `vue-typescript-frontend` 與 `typescript-standards`，所以起手時在專案 `AGENTS.md` 寫明：Vue 與 TypeScript 一律依這兩份 skill，並把最常被漏掉的規則寫成可判斷的禁令，至少包含「數字字面值禁止底線分隔符（不寫 `60_000`，寫 `60000` 或 `10 * 60000`）」「禁止 `any` 與未告知的 `as`」。只寫禁令與連結，不複述整份規範；下方「覆寫要寫進專案」的禁令一併寫入 |
 | 設定存取模組 | `src/lib/appConfig.ts`，依該 skill 的 `lib/` 放置規則與領域命名 |
 | 載入時機 | 單頁式在 `src/main.ts` 掛載前載入並驗證；多頁靜態架構則**每個頁面入口**都要呼叫同一個載入函式 |
 | 開發用 `config.json` | Vite 提供靜態檔的 `public/` 目錄；前後端並存時為 `app/public/config.json`，加入 `.gitignore`，範例檔 `config.example.json` 同目錄 |

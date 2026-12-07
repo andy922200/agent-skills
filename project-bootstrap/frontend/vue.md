@@ -32,10 +32,10 @@
 | 設定存取模組 | `src/lib/appConfig.ts`，依該 skill 的 `lib/` 放置規則與領域命名 |
 | 載入時機 | 單頁式在 `src/main.ts` 掛載前載入並驗證；多頁靜態架構則**每個頁面入口**都要呼叫同一個載入函式 |
 | 開發用 `config.json` | Vite 提供靜態檔的 `public/` 目錄；前後端並存時為 `app/public/config.json`，加入 `.gitignore`，範例檔 `config.example.json` 同目錄 |
-| 驗證指令 | 使用該 skill 規定的 scripts；對應 [common.md](./common.md) 的四類，lint 為 `lint`、型別檢查為 `type-check`、Unit Test 為 `test-vitest`、build 為 `build` |
+| 驗證指令 | 使用該 skill 規定的 scripts；對應 [common.md](./common.md) 的五類，lint 為 `lint`、格式檢查為 `format:check`、型別檢查為 `type-check`、Unit Test 為 `test-vitest`、build 為 `build` |
 | 設定驗證 | 手寫型別守衛，驗證必要欄位與型別，不新增驗證函式庫 |
 | Unit Test | 設定載入函式要能以假資料測試，Unit Test 不依賴真實的 `config.json` |
-| E2E 與 CI | E2E 會自動啟動 Vite dev server，執行前需先由 `config.example.json` 產生 `config.json` |
+| E2E 與 CI | **先問**使用者 E2E（`test-e2e`）是否在 CI 執行，不設預設，沒回答前不寫進流程。要執行時，CI 先安裝瀏覽器與其系統相依（用專案的套件管理工具執行 Playwright 的 `install --with-deps`，語法查最新文件），再由 `config.example.json` 產生 `config.json`（E2E 會自動啟動 Vite dev server）。不執行時告知使用者：合併與部署前不會自動驗證 E2E |
 | i18n 為多頁靜態架構時 | 部署路徑與 rewrites 會影響前端容器如何提供靜態檔與 `config.json`，需一併在 [docker/common.md](../docker/common.md) 評估；單頁式不受影響 |
 
 ### 設定載入失敗畫面

@@ -28,7 +28,8 @@
 | 設定與請求資料驗證 | 外部資料先以 `unknown` 接收再驗證；手寫型別守衛或使用 schema 驗證函式庫 | 先問 |
 | 專案 `AGENTS.md` | 後續開發未必會觸發 `typescript-standards`，所以起手時在專案 `AGENTS.md` 寫明：TypeScript 一律依 `typescript-standards`，並把最常被漏掉的規則寫成可判斷的禁令，至少包含「數字字面值禁止底線分隔符（不寫 `60_000`，寫 `60000` 或 `10 * 60000`）」「禁止 `any` 與未告知的 `as`」。只寫禁令與連結，不複述整份規範 | 已定案 |
 | 環境名稱 | 不用 `NODE_ENV` 表示環境（它是建置與執行模式，語意不同），使用 [common.md](./common.md) 定義的 `APP_ENV` | 已定案 |
-| 指令名稱 | `dev`、`build`、`start`、`lint`、`type-check`、`test`，以 `package.json` 為準 | 已定案 |
+| lint 與格式工具 | 例如 ESLint 搭配 Prettier、Biome；專案已有設定時沿用。前後端在同一個 repo 時，一併問是否與前端用同一套。選定後實際安裝並設定，不放永遠成功的空 script | 先問 |
+| 指令名稱 | `dev`、`build`、`start`、`lint`、`format`、`format:check`、`type-check`、`test`，以 `package.json` 為準。檢查用的 `lint`、`format:check`、`type-check` 不得改寫原始碼；修正只放在 `format` 或 `:fix` 結尾的指令 | 已定案 |
 | Node 版本 | 以 `.nvmrc` 為正本（實際使用的版本），本機與 CI 從它讀取；Dockerfile 無法讀檔，由 CI 讀取後以 build 參數傳入基底映像版本。`package.json` 的 `engines` 只標註最小可用範圍，作為相容性下限，不當作實際版本 | 已定案 |
 | 日誌套件 | Pino：輸出 JSON 到標準輸出，用它的遮蔽選項（依欄位路徑）處理敏感欄位，遮蔽路徑不得由使用者輸入決定；Web 框架的請求日誌與請求識別碼用 Pino 對應的整合套件，依所選框架查最新文件。規則見 [common.md](./common.md) | 已定案 |
 | 測試框架 | 例如 Vitest | 先問 |

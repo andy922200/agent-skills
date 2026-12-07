@@ -6,9 +6,18 @@
 ## 通用原則
 
 - `permissions`：在 workflow 最上層先設成唯讀，需要寫入的 job（例如推送映像）再個別提高，只給該 job 需要的權限。
-- `concurrency`：取消同一分支上已過時的執行。**migration 與部署例外**：同一環境同一時間只有一個在執行，且不取消進行中的，見 [migration.md](./migration.md)。
+- `concurrency`：取消同一分支上已過時的執行。**migration 與部署例外**：同一環境同一時間只有一個在執行，且不取消進行中的，見 [migration.md](./migration.md)。檢查與部署放在同一個 workflow 時，workflow 層級的取消只套用在 PR，否則主分支的新推送會中斷進行中的部署。
 - 啟用相依快取，快取鍵以 lockfile 為準。
 - 每個 job 設定 `timeout-minutes`，避免卡住的 job 長時間佔用 runner 與額度。逾時時間依 job 而定，本檔不寫死數字；migration 的逾時依 [migration.md](./migration.md) 向使用者確認。
+
+## 檢查把關與路徑過濾
+
+以下依 GitHub 的 workflow 文件，實作時仍查最新文件確認。
+
+- 檢查、建置推送與部署放在同一個 workflow，用 `needs` 串接。
+- **必要檢查所在的 workflow 不用 `on.<事件>.paths` 過濾。** 整個 workflow 因此被跳過時，必要檢查停在 Pending，PR 無法合併。monorepo 改用一個偵測變更的 job，再以各 job 的 `if` 決定是否執行。
+- 被 `if` 跳過的 job 回報成功；偵測 job 失敗時，依賴它的檢查 job 也會被跳過，等於沒檢查就通過。所以加一個彙整 job：`needs` 列出偵測 job 與所有必要的檢查 job，`if: ${{ always() }}`，任一結果是 `failure` 或 `cancelled` 就讓它失敗。合併保護只要求這個彙整 job。
+- `needs` 鏈上游有 job 被跳過時，下游預設也跳過。彙整 job 之後的建置與部署 job，每一個都要在 `if` 用 `!cancelled()` 並明確判斷直接依賴的 job 結果為 `success`，否則只改單一端時可能不建置、不部署。
 
 ## 不可信的輸入與 fork 的 PR
 
@@ -53,7 +62,7 @@
 
 ## 主分支保護
 
-在儲存庫設定主分支的保護規則，要求 PR 的 CI 檢查通過才可合併（原則見 [pipeline.md](./pipeline.md)「通用原則」）。設定是使用者在儲存庫的操作，skill 只提醒，不代為設定。該功能在私有儲存庫是否可用依方案而定，實作時查最新文件確認，不假定；不可用時要告知使用者。
+在儲存庫設定主分支的保護規則，要求 PR 的 CI 檢查通過才可合併；有彙整 job 時要求它即可（原則見 [pipeline.md](./pipeline.md)「通用原則」）。設定是使用者在儲存庫的操作，skill 只提醒，不代為設定。該功能在私有儲存庫是否可用依方案而定，實作時查最新文件確認，不假定；不可用時要告知使用者。
 
 ## `production` 人工核准
 

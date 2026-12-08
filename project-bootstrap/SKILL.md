@@ -76,6 +76,7 @@ description: >-
   - Vue 3 前端：`vue-typescript-frontend`（它又依賴 `typescript-standards`）。
   - Node.js + TypeScript 後端：`typescript-standards`。
 - 修 bug、build 失敗、容器起不來、CI 紅燈：`reproduce-then-fix`。起手與導入時把它寫進目標專案的 `AGENTS.md`，一併安裝，`install.sh --skills` 不會自動帶上。
+- 併發、重複送出、做到一半失敗、資料過時等失敗情境（前端與後端的寫入、非同步載入、快取）：`fullstack-failure-check`。起手與導入時把它寫進目標專案的 `AGENTS.md`，一併安裝，`install.sh --skills` 不會自動帶上。
 - Vue 3 前端的實作規範：`vue-typescript-frontend`。本 skill 只處理起手接點。
 - TypeScript 型別與命名規範：`typescript-standards`。
 - 寫、精簡、拆分 `AGENTS.md`：`agents-md-authoring`。

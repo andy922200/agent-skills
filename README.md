@@ -27,6 +27,7 @@ description: 這份 skill 在做什麼、什麼情況下該被觸發、什麼情
 | [`agent-docs-audit`](./agent-docs-audit) | 稽核既有的代理文件（AGENTS.md、init.sh、progress 等）：以實際程式與資料唯讀查核文件是否一致，只回報不改寫 | 中文 |
 | [`agents-md-authoring`](./agents-md-authoring) | 動手撰寫、精簡、拆分 AGENTS.md 與 guides：每個事實只留一個正本、避免重複內容，並以索引表分段載入 | 中文 |
 | [`browser-web-data-discovery`](./browser-web-data-discovery) | 爬蟲／網頁資料收集時，先以可用瀏覽器能力檢視渲染內容與資料來源，再考慮直接 HTTP 請求 | 中文 |
+| [`fullstack-failure-check`](./fullstack-failure-check) | 前後端通用的失敗情境檢查：併發插隊、重複送出、做到一半失敗、資料過時、依賴不可靠，含製造插隊的測法；盤點時只回報，選定後才改 | 中文 |
 | [`git-commit-msg`](./git-commit-msg) | 撰寫／修正 git commit 訊息的規則，採用 Conventional Commits 格式 | 中文 |
 | [`ios-safari-fixed-overlay`](./ios-safari-fixed-overlay) | iOS Safari 上 `position: fixed` 全螢幕遮罩／彈窗底部出現縫隙的除錯指南（WebKit 層級問題，與框架無關） | 中文 |
 | [`project-bootstrap`](./project-bootstrap) | 新專案的起手調度，以及把前端、後端、Docker 部署、CI 逐步導入既有專案：新專案先釐清必問決策，再依序處理文件、前端、後端（先問技術線）、Docker 部署與 CI；既有專案先唯讀盤點、評估可行性，使用者選定後才逐項導入；搭配附屬主題文件（`frontend/`、`backend/`、`docker/`、`ci/`、`start-flow/`）（選定 Vue 3 時依賴 `vue-typescript-frontend`、`typescript-standards`） | 中文 |

@@ -34,6 +34,7 @@ description: 這份 skill 在做什麼、什麼情況下該被觸發、什麼情
 | [`pull-request-writing`](./pull-request-writing) | 撰寫 Pull Request 標題與描述：沿用 Conventional Commits 標題、固定章節（摘要、主要變更、測試與驗證、風險檢查、Reviewer 重點），專案有 PR template 時優先採用，預設只產生草稿 | 中文 |
 | [`release-notes-from-commit`](./release-notes-from-commit) | 根據單一 commit、commit 範圍或首次發版產生適合發佈於 GitHub Release 的 release notes | 中文 |
 | [`reproduce-then-fix`](./reproduce-then-fix) | 前後端、Docker、CI 通用的修 bug 流程：先用會失敗、能重跑的檢查重現問題，再修、跑全部檢查、實際確認與回報；沒重現到就停下來 | 中文 |
+| [`security-standards`](./security-standards) | 與框架無關的資安規則：注入、資料庫、XSS 與安全標頭、登入與授權、濫用防護、相依套件、環境隔離與 AI agent 權限界線；盤點時只回報，連正式環境要逐次取得許可 | 中文 |
 | [`shadcn-vue`](./shadcn-vue) | 管理 shadcn-vue 元件與專案：新增、搜尋、除錯、樣式調整、透過 CLI 安裝／更新元件 | 英文 |
 | [`structured-record-maintenance`](./structured-record-maintenance) | 從可信來源維護產品型錄及其他結構化記錄，遵循專案資料契約並保留 evidence | 中文 |
 | [`style-parity-check`](./style-parity-check) | 前端不改變畫面的樣式整理（不限框架）：改前取基準並驗證比對方法，改後比對 computed style 與截圖；有差異就停下來 | 中文 |

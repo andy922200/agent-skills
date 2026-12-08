@@ -20,6 +20,7 @@
 - 本檔只放與前端技術線無關的規則。技術線專屬的做法放在同資料夾的技術線檔，目前有 [vue.md](./vue.md)。
 - 框架的實作規範（元件、路由、狀態、樣式等）以各框架自己的 skill 為正本，本檔與框架檔都不複述。
 - 新增或修改送出資料、非同步載入或快取的功能時，依 `fullstack-failure-check` 檢查失敗情境。
+- 顯示外部內容、轉址與登入狀態的保存，依 [security-standards](../../security-standards/SKILL.md) 的 [web.md](../../security-standards/web.md) 與 [auth.md](../../security-standards/auth.md)。
 - 環境層級與名稱（`local`、`dev`、`staging`、`production`）以 [SKILL.md](../SKILL.md) 的必問決策為正本，本檔不重複定義。
 
 ## 新增框架檔的規則

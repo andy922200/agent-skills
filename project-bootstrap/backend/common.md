@@ -37,6 +37,7 @@
 - 資料庫結構變更走 migration 工具，已套用的 migration 不得事後修改。
 - 收到終止訊號時優雅關閉：停止接收新請求、完成進行中的請求、關閉連線。
 - 新增或修改會寫資料的端點、背景工作、排程或快取時，依 `fullstack-failure-check` 檢查失敗情境。
+- 接收外部輸入、登入與授權、資料庫查詢、上傳、對外抓取與 webhook，依 [security-standards](../../security-standards/SKILL.md)。
 - 日誌與錯誤收集見下節。
 - 驗證指令（lint、格式檢查、型別檢查、測試、build）寫進 `AGENTS.md`，並實際執行過；實際 script 名稱以各技術線檔為準。
 

@@ -31,7 +31,7 @@ description: >-
 | 碰密鑰、正式環境、執行不熟悉的指令 | [agent-access.md](./agent-access.md) |
 | 環境設定、密鑰管理、密鑰外洩、開發者電腦 | [environment.md](./environment.md) |
 | 把外部值帶進查詢、指令、路徑、樣板 | [injection.md](./injection.md) |
-| 資料庫帳號、連線、敏感資料、備份 | [database.md](./database.md) |
+| 資料庫帳號、連線、敏感資料、備份、測試要寫入使用者資料 | [database.md](./database.md) |
 | 顯示外部內容、轉址、安全標頭 | [web.md](./web.md) |
 | 登入、session 與權杖、授權檢查 | [auth.md](./auth.md) |
 | 公開端點、會花錢的操作、上傳、抓外部網址、webhook | [abuse.md](./abuse.md) |
